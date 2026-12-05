@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<meta name="description" content="INAS — The Enchanted Universe. عالم سري من الحكايات والذكريات والأمنيات.">
+<title>INAS — The Enchanted Universe</title>
+
+<!--
+  INAS — THE ENCHANTED UNIVERSE
+  النسخة المطوّرة: ملف واحد مستقل HTML + CSS + JavaScript.
+  ضع index.html وجميع الصور والملفات الصوتية في جذر المستودع نفسه.
+  أسماء الملفات المستخدمة:
+  cover.JPEG, forest.JPEG, library.JPEG, island.JPEG, stars.JPEG, castle.JPEG
+  memory1.jpg, memory2.jpg, memory3.jpg, memory4.jpg
+  music.mp3, voice.m4a
+
+  لا توجد حاجة إلى مجلد images.
+  الكود يجرب أيضاً امتدادات وحروفاً كبيرة/صغيرة بديلة عند تعذر تحميل الصورة.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   01 — RESET, TOKENS & GLOBAL FOUNDATION
+========================================================= */
+:root {
+  --night: #090713;
+  --night-2: #100b20;
+  --night-3: #18112d;
+  --plum: #271638;
+  --wine: #542448;
+  --rose: #f0a9c7;
+  --rose-2: #ffd0e2;
+  --pink: #ff75ad;
+  --lavender: #c9b4ff;
+  --violet: #9274ed;
+  --gold: #f5d99a;
+  --white: #fff9fd;
+  --muted: #c7b9cf;
+  --soft: rgba(255,255,255,.08);
+  --glass: rgba(24,16,43,.68);
+  --glass-strong: rgba(19,12,34,.9);
+  --line: rgba(255,220,239,.17);
+  --shadow: 0 24px 80px rgba(0,0,0,.42);
+  --radius-xl: 30px;
+  --radius-lg: 22px;
+  --radius-md: 15px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 15% 8%, rgba(124,77,155,.23), transparent 38%),
+    radial-gradient(ellipse at 88% 25%, rgba(184,80,135,.15), transparent 34%),
+    linear-gradient(145deg, #090713 0%, #120b21 48%, #090713 100%);
+  font-family: "Cairo", sans-serif;
+}
+button, input, textarea { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--rose-2);
+  outline-offset: 3px;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+::selection { color: #1b1024; background: var(--rose-2); }
+
+/* =========================================================
+   02 — BACKGROUND ATMOSPHERE
+========================================================= */
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 110%, rgba(122,70,135,.24), transparent 45%),
+    linear-gradient(180deg, rgba(8,6,17,.2), rgba(8,6,17,.8));
+}
+#sky::before,
+#sky::after {
+  content: "";
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  min-width: 360px;
+  min-height: 360px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .16;
+  animation: cloudDrift 24s ease-in-out infinite alternate;
+}
+#sky::before {
+  top: -20%;
+  right: -15%;
+  background: #9b4b9b;
+}
+#sky::after {
+  bottom: -25%;
+  left: -15%;
+  background: #5149a7;
+  animation-delay: -8s;
+}
+#starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aurora {
+  position: fixed;
+  z-index: -3;
+  inset: -20%;
+  pointer-events: none;
+  opacity: .16;
+  background: conic-gradient(from 30deg at 50% 50%,
+    transparent, rgba(239,125,184,.16), transparent,
+    rgba(149,122,245,.15), transparent);
+  filter: blur(70px);
+  animation: auroraRotate 55s linear infinite;
+}
+@keyframes cloudDrift {
+  from { transform: translate3d(-3%,0,0) scale(.9); }
+  to { transform: translate3d(5%,7%,0) scale(1.15); }
+}
+@keyframes auroraRotate { to { transform: rotate(360deg); } }
+@keyframes twinkle {
+  0%,100% { opacity: .25; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 22px rgba(255,117,173,.16); }
+  50% { box-shadow: 0 0 48px rgba(255,117,173,.34); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -180% 0; }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(12px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(12px) rotate(-360deg); }
+}
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.08); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.05); }
+}
+@keyframes curtainOpen {
+  to { transform: scaleX(0); opacity: 0; }
+}
+
+/* =========================================================
+   03 — SHARED COMPONENTS
+========================================================= */
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.gold { color: var(--gold); }
+.pink { color: var(--rose-2); }
+.serif { font-family: "Amiri", serif; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--rose-2);
+  font-size: .78rem;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose));
+}
+.section-title {
+  margin: 8px 0 12px;
+  font-size: clamp(1.65rem, 5vw, 2.6rem);
+  line-height: 1.35;
+}
+.section-copy {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 2;
+}
+.glass {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.primary-btn, .secondary-btn, .quiet-btn {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform .25s var(--ease), box-shadow .25s, background .25s;
+}
+.primary-btn {
+  padding: 13px 25px;
+  color: #281326;
+  font-weight: 900;
+  background: linear-gradient(110deg, #ffe2ed, #f0a9c7 48%, #d9b8ff);
+  box-shadow: 0 10px 35px rgba(240,169,199,.24);
+}
+.primary-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 42px rgba(240,169,199,.34); }
+.secondary-btn {
+  padding: 11px 20px;
+  border: 1px solid rgba(255,220,239,.28);
+  color: var(--white);
+  background: rgba(255,255,255,.07);
+}
+.secondary-btn:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+.quiet-btn {
+  padding: 9px 14px;
+  color: var(--muted);
+  background: transparent;
+}
+.quiet-btn:hover { color: var(--white); background: rgba(255,255,255,.08); }
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(255,255,255,.07);
+  cursor: pointer;
+}
+.icon-btn:hover { background: rgba(255,255,255,.16); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255,220,239,.18);
+  border-radius: 999px;
+  color: var(--rose-2);
+  background: rgba(255,255,255,.06);
+  font-size: .78rem;
+}
+.divider {
+  width: min(100%, 240px);
+  height: 1px;
+  margin: 22px auto;
+  background: linear-gradient(90deg, transparent, rgba(255,210,232,.5), transparent);
+}
+
+/* =========================================================
+   04 — INTRO / COVER
+========================================================= */
+#intro {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 28px 18px 50px;
+  isolation: isolate;
+  overflow: hidden;
+}
+#intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(9,7,19,.38), rgba(9,7,19,.48) 42%, #090713 100%),
+    url("cover.JPEG") center 42% / cover no-repeat;
+  transform: scale(1.025);
+}
+#intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, rgba(23,12,32,.05), rgba(9,7,19,.62) 72%),
+    linear-gradient(0deg, #090713 0%, transparent 34%);
+}
+.intro-content {
+  width: min(900px, 100%);
+  text-align: center;
+  animation: rise 1.1s var(--ease) both;
+}
+.intro-emblem {
+  display: grid;
+  place-items: center;
+  width: 94px;
+  height: 94px;
+  margin: 0 auto 22px;
+  border: 1px solid rgba(255,226,240,.5);
+  border-radius: 50%;
+  color: var(--rose-2);
+  background: rgba(25,13,35,.38);
+  box-shadow: 0 0 60px rgba(255,117,173,.23), inset 0 0 30px rgba(255,255,255,.08);
+  font-size: 2.4rem;
+  animation: float 5s ease-in-out infinite;
+}
+.intro-kicker { color: var(--rose-2); letter-spacing: 4px; font-size: .78rem; font-weight: 800; }
+.intro-title {
+  margin: 7px 0 0;
+  font-size: clamp(2.8rem, 11vw, 6.8rem);
+  line-height: 1.08;
+  letter-spacing: 2px;
+  font-weight: 900;
+  text-shadow: 0 8px 45px rgba(0,0,0,.65);
+}
+.intro-title span {
+  display: block;
+  color: transparent;
+  background: linear-gradient(100deg, #fff4fa, #f4b8d4 45%, #cbb7ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.intro-arabic {
+  margin: 14px 0 8px;
+  color: #ffe1ee;
+  font-family: "Amiri", serif;
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+}
+.intro-description {
+  max-width: 650px;
+  margin: 0 auto 27px;
+  color: rgba(255,249,253,.86);
+  line-height: 2.1;
+  font-size: clamp(.95rem, 2.6vw, 1.1rem);
+}
+.intro-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.intro-foot {
+  position: absolute;
+  bottom: 19px;
+  left: 0;
+  right: 0;
+  color: rgba(255,255,255,.55);
+  text-align: center;
+  font-size: .72rem;
+  letter-spacing: 2px;
+}
+.floating-heart {
+  position: absolute;
+  color: rgba(255,207,228,.62);
+  pointer-events: none;
+  animation: float 6s ease-in-out infinite;
+}
+.heart-a { top: 18%; left: 12%; font-size: 23px; }
+.heart-b { top: 35%; right: 9%; font-size: 16px; animation-delay: -2s; }
+.heart-c { bottom: 23%; left: 17%; font-size: 13px; animation-delay: -4s; }
+
+/* =========================================================
+   05 — MAIN SHELL & TOP BAR
+========================================================= */
+#universe { display: none; min-height: 100vh; animation: fadeIn .8s ease both; }
+#universe.active { display: block; }
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px clamp(14px, 4vw, 42px);
+  border-bottom: 1px solid rgba(255,220,239,.12);
+  background: rgba(10,7,20,.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.brand-mini { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,210,232,.35);
+  border-radius: 50%;
+  color: var(--rose-2);
+  background: rgba(255,255,255,.07);
+}
+.brand-name { font-size: .85rem; font-weight: 900; letter-spacing: 2px; }
+.brand-sub { display: block; color: var(--muted); font-size: .65rem; font-weight: 500; letter-spacing: 0; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.progress-wrap { width: min(180px, 25vw); }
+.progress-label { display: flex; justify-content: space-between; color: var(--muted); font-size: .65rem; }
+.progress-track { height: 5px; margin-top: 5px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--pink), var(--lavender)); transition: width .4s; }
+.stat-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--gold);
+  background: rgba(255,255,255,.05);
+  font-size: .78rem;
+}
+
+/* =========================================================
+   06 — HERO DASHBOARD
+========================================================= */
+.dashboard {
+  width: min(1160px, calc(100% - 30px));
+  margin: 30px auto 0;
+}
+.welcome-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  gap: 25px;
+  min-height: 300px;
+  padding: clamp(22px, 5vw, 46px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(14,9,25,.96), rgba(22,12,34,.72)),
+    url("stars.JPEG") center / cover;
+  box-shadow: var(--shadow);
+}
+.welcome-panel::after {
+  content: "✦";
+  position: absolute;
+  left: 6%;
+  top: 7%;
+  color: rgba(255,223,238,.17);
+  font-size: 8rem;
+  animation: heartbeat 7s infinite;
+}
+.welcome-copy { position: relative; z-index: 1; }
+.welcome-copy h2 { margin: 8px 0; font-size: clamp(1.7rem, 4vw, 2.8rem); }
+.welcome-copy p { max-width: 600px; color: var(--muted); line-height: 2; }
+.welcome-art {
+  position: relative;
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+}
+.moon-orbit {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(255,224,239,.25);
+  border-radius: 50%;
+  box-shadow: inset 0 0 40px rgba(255,255,255,.06), 0 0 55px rgba(215,154,220,.13);
+}
+.moon-orbit::before, .moon-orbit::after {
+  content: "✧";
+  position: absolute;
+  color: var(--gold);
+  font-size: 1.5rem;
+}
+.moon-orbit::before { transform: translate(88px,-66px); }
+.moon-orbit::after { transform: translate(-92px,58px); }
+.moon-core {
+  display: grid;
+  place-items: center;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  color: #6e3b68;
+  background: radial-gradient(circle at 35% 28%, #fff7fb, #efb9d4 48%, #b98bd5);
+  box-shadow: 0 0 55px rgba(240,169,199,.48);
+  font-size: 3rem;
+}
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0 30px;
+}
+.dashboard-stat {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  text-align: center;
+  background: rgba(255,255,255,.045);
+}
+.dashboard-stat strong { display: block; color: var(--rose-2); font-size: 1.35rem; }
+.dashboard-stat span { color: var(--muted); font-size: .76rem; }
+
+/* =========================================================
+   07 — WORLDS GRID
+========================================================= */
+.worlds-section { padding: 22px 0 65px; }
+.section-heading { margin: 0 0 22px; text-align: center; }
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 17px;
+}
+.world-card {
+  position: relative;
+  min-height: 260px;
+  border: 1px solid rgba(255,220,239,.18);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  background: #1b1027;
+  box-shadow: 0 15px 40px rgba(0,0,0,.22);
+  transition: transform .35s var(--ease), border-color .35s, box-shadow .35s;
+}
+.world-card:hover { transform: translateY(-7px); border-color: rgba(255,210,232,.52); box-shadow: 0 22px 55px rgba(0,0,0,.38); }
+.world-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--world-image);
+  background-position: center;
+  background-size: cover;
+  transition: transform .7s var(--ease);
+}
+.world-card:hover::before { transform: scale(1.09); }
+.world-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(9,7,19,.05) 0%, rgba(9,7,19,.25) 30%, rgba(9,7,19,.94) 100%);
+}
+.world-card.locked { filter: saturate(.62); }
+.world-card.locked::after { background: linear-gradient(180deg, rgba(9,7,19,.25), rgba(9,7,19,.92)); }
+.world-card-inner { position: absolute; inset: auto 0 0; padding: 20px; }
+.world-number { color: var(--rose-2); font-size: .7rem; letter-spacing: 2px; font-weight: 800; }
+.world-card h3 { margin: 4px 0; font-size: 1.2rem; }
+.world-card p { margin: 0; color: rgba(255,249,253,.72); font-size: .78rem; line-height: 1.8; }
+.world-card .world-status { position: absolute; top: 13px; right: 13px; }
+.world-icon {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  background: rgba(15,9,25,.38);
+  backdrop-filter: blur(10px);
+  font-size: 1.25rem;
+}
+.world-card.completed { border-color: rgba(245,217,154,.65); }
+.world-card.completed .world-status { color: var(--gold); }
+
+/* =========================================================
+   08 — WORLD VIEW
+========================================================= */
+#worldView {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  overflow-y: auto;
+  background: rgba(8,6,16,.94);
+  backdrop-filter: blur(20px);
+  animation: fadeIn .25s ease;
+}
+#worldView.open { display: block; }
+.world-hero {
+  position: relative;
+  display: flex;
+  min-height: 300px;
+  align-items: end;
+  padding: 30px clamp(18px, 6vw, 70px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.world-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--hero-image);
+  background-position: center;
+  background-size: cover;
+}
+.world-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #100a1c 0%, rgba(12,8,20,.2) 100%);
+}
+.world-hero-content { width: min(1000px,100%); margin: 0 auto; }
+.world-hero h2 { margin: 5px 0; font-size: clamp(2rem, 7vw, 3.8rem); }
+.world-hero p { max-width: 700px; margin: 0; color: #eadde9; line-height: 2; }
+.world-close {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 5;
+}
+.world-body {
+  width: min(1000px, calc(100% - 30px));
+  margin: 0 auto;
+  padding: 26px 0 70px;
+}
+.world-intro-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,.045);
+  line-height: 2;
+}
+.challenge-area { margin-top: 20px; }
+.challenge-card {
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+.challenge-card h3 { margin: 0 0 8px; color: var(--rose-2); }
+.challenge-card p { color: var(--muted); line-height: 2; }
+.challenge-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.choice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.choice-btn {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--white);
+  background: rgba(255,255,255,.06);
+  cursor: pointer;
+  transition: .2s;
+}
+.choice-btn:hover { border-color: var(--rose); background: rgba(240,169,199,.12); }
+.choice-btn.selected { border-color: var(--gold); background: rgba(245,217,154,.12); }
+.feedback {
+  min-height: 28px;
+  margin-top: 12px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.text-field {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--white);
+  background: rgba(0,0,0,.24);
+}
+.text-field::placeholder { color: #a99bae; }
+.inline-form { display: flex; gap: 9px; flex-wrap: wrap; }
+.inline-form .text-field { flex: 1 1 190px; }
+.world-photo {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  margin: 18px auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 18px 45px rgba(0,0,0,.35);
+}
+
+/* =========================================================
+   09 — IMAGE GALLERY & MEMORY
+========================================================= */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.memory-card {
+  position: relative;
+  min-height: 220px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255,255,255,.05);
+}
+.memory-card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+.memory-card:hover img { transform: scale(1.05); }
+.memory-card figcaption {
+  padding: 11px 13px;
+  color: var(--rose-2);
+  font-size: .85rem;
+}
+.memory-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  color: var(--muted);
+  background: radial-gradient(circle, rgba(213,153,205,.15), transparent 70%);
+  font-size: 2rem;
+}
+.memory-card img.broken { display: none; }
+.memory-card:has(img.broken) .memory-placeholder { display: grid; }
+
+/* =========================================================
+   10 — MODALS, TOASTS & SECRET ROOMS
+========================================================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: rgba(4,3,10,.76);
+  backdrop-filter: blur(12px);
+}
+.modal-backdrop.show { display: grid; animation: fadeIn .2s; }
+.modal {
+  position: relative;
+  width: min(560px,100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: clamp(22px,5vw,36px);
+  border: 1px solid rgba(255,220,239,.24);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(160,89,160,.18), transparent 50%),
+    #171025;
+  box-shadow: 0 30px 100px rgba(0,0,0,.65);
+  text-align: center;
+  animation: rise .35s var(--ease);
+}
+.modal h2 { margin: 8px 0; color: var(--rose-2); }
+.modal p { color: var(--muted); line-height: 2; }
+.modal-close { position: absolute; top: 12px; left: 12px; }
+#toast {
+  position: fixed;
+  z-index: 150;
+  bottom: 22px;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 30px);
+  padding: 12px 19px;
+  border: 1px solid rgba(255,220,239,.25);
+  border-radius: 999px;
+  color: var(--white);
+  background: rgba(25,15,37,.94);
+  box-shadow: var(--shadow);
+  transform: translate(-50%, 25px);
+  opacity: 0;
+  pointer-events: none;
+  transition: .3s;
+  text-align: center;
+}
+#toast.show { opacity: 1; transform: translate(-50%,0); }
+.secret-orb {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 10px auto 20px;
+  border: 1px solid rgba(255,220,239,.35);
+  border-radius: 50%;
+  color: var(--gold);
+  background: radial-gradient(circle, rgba(245,217,154,.2), rgba(255,255,255,.03));
+  box-shadow: 0 0 45px rgba(245,217,154,.16);
+  font-size: 2.2rem;
+}
+
+/* =========================================================
+   11 — FOOTER
+========================================================= */
+.site-footer {
+  padding: 35px 18px 50px;
+  border-top: 1px solid rgba(255,220,239,.1);
+  color: var(--muted);
+  text-align: center;
+}
+.footer-brand { color: var(--rose-2); font-weight: 900; letter-spacing: 3px; }
+.footer-note { font-family: "Amiri",serif; font-size: 1.15rem; }
+
+/* =========================================================
+   12 — RESPONSIVE LAYOUT
+========================================================= */
+@media (max-width: 850px) {
+  .world-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .welcome-panel { grid-template-columns: 1fr; }
+  .welcome-art { min-height: 150px; }
+  .moon-orbit { width: 130px; height: 130px; }
+  .moon-core { width: 85px; height: 85px; font-size: 2.3rem; }
+}
+@media (max-width: 560px) {
+  .topbar { padding: 9px 11px; }
+  .brand-sub { display: none; }
+  .progress-wrap { width: 70px; }
+  .stat-chip { padding: 5px 8px; font-size: .68rem; }
+  .dashboard { width: min(100% - 22px,1160px); margin-top: 15px; }
+  .world-grid { grid-template-columns: 1fr; gap: 13px; }
+  .world-card { min-height: 230px; }
+  .dashboard-stats { gap: 7px; }
+  .dashboard-stat { padding: 11px 5px; }
+  .dashboard-stat span { font-size: .66rem; }
+  .memory-grid { grid-template-columns: 1fr; }
+  .memory-card img, .memory-placeholder { height: 210px; min-height: 210px; }
+  .world-hero { min-height: 260px; }
+  .choice-grid { grid-template-columns: 1fr; }
+  .intro-foot { font-size: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div id="sky" aria-hidden="true"><canvas id="starfield"></canvas></div>
+<div class="aurora" aria-hidden="true"></div>
+
+<!-- =======================================================
+     INTRO SCREEN
+======================================================= -->
+<section id="intro" aria-label="بوابة الدخول إلى عالم إيناس">
+  <span class="floating-heart heart-a">♡</span>
+  <span class="floating-heart heart-b">✧</span>
+  <span class="floating-heart heart-c">♡</span>
+  <div class="intro-content">
+    <div class="intro-emblem" aria-hidden="true">✧</div>
+    <div class="intro-kicker">A SECRET WORLD MADE FOR YOU</div>
+    <h1 class="intro-title"><span>INAS</span></h1>
+    <div class="intro-arabic">إلى صاحبة الحكاية الأجمل</div>
+    <p class="intro-description">
+      هناك أبواب لا يفتحها إلا قلب واحد، ونجوم لا تضيء إلا حين تمرّين بالقرب منها.
+      هذه ليست مجرد صفحة، بل حكاية صغيرة صُنعت لتكون لكِ وحدك.
+    </p>
+    <div class="intro-actions">
+      <button class="primary-btn" id="enterButton" type="button">افتحي عالمكِ السري ✨</button>
+      <button class="secondary-btn" id="introSoundButton" type="button">♫ تشغيل الموسيقى</button>
+    </div>
+  </div>
+  <div class="intro-foot">INAS • THE ENCHANTED UNIVERSE • MADE WITH LOVE</div>
+</section>
+
+<!-- =======================================================
+     MAIN UNIVERSE
+======================================================= -->
+<main id="universe">
+  <header class="topbar">
+    <div class="brand-mini">
+      <div class="brand-mark">✧</div>
+      <div>
+        <div class="brand-name">INAS</div>
+        <span class="brand-sub">THE ENCHANTED UNIVERSE</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="progress-wrap">
+        <div class="progress-label"><span>رحلتكِ</span><span id="progressText">0%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="stat-chip">✦ <span id="pointsValue">0</span></div>
+      <div class="stat-chip">🗝 <span id="keysValue">0</span>/7</div>
+      <button class="icon-btn" id="musicToggle" type="button" aria-label="تشغيل أو إيقاف الموسيقى">♫</button>
+      <button class="icon-btn" id="settingsButton" type="button" aria-label="الإعدادات">⚙</button>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <section class="welcome-panel">
+      <div class="welcome-copy">
+        <span class="eyebrow">WELCOME, DEAR INAS</span>
+        <h2>كل نجمة هنا تعرف اسمكِ</h2>
+        <p>
+          أمامكِ اثنا عشر عالماً، وفي كل عالم سرّ صغير ينتظر اكتشافكِ.
+          اجمعي المفاتيح، افتحي الأبواب، واتركي أمنياتكِ تلمع في هذا الكون.
+        </p>
+        <div class="challenge-actions">
+          <button class="primary-btn" type="button" onclick="scrollToWorlds()">ابدئي المغامرة</button>
+          <button class="secondary-btn" type="button" onclick="openDiary()">مذكراتي ✎</button>
+        </div>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="moon-orbit"><div class="moon-core">♡</div></div>
+      </div>
+    </section>
+
+    <section class="dashboard-stats" aria-label="إحصائيات الرحلة">
+      <div class="dashboard-stat"><strong id="worldsDone">0 / 12</strong><span>عوالم مكتشفة</span></div>
+      <div class="dashboard-stat"><strong id="secretsDone">0</strong><span>أسرار مكتشفة</span></div>
+      <div class="dashboard-stat"><strong id="wishesDone">0</strong><span>أمنيات مزروعة</span></div>
+    </section>
+
+    <section class="worlds-section" id="worldsSection">
+      <div class="section-heading">
+        <span class="eyebrow">CHOOSE YOUR DESTINY</span>
+        <h2 class="section-title">خريطة العوالم الاثني عشر</h2>
+        <p class="section-copy">كل باب يحمل حكاية، وكل حكاية تقرّبكِ من قلب هذا الكون.</p>
+      </div>
+      <div class="world-grid" id="worldGrid"></div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">INAS ✧</div>
+    <p class="footer-note">"بعض الأشخاص لا يشبهون النجوم… لأن النجوم نفسها تتعلّم منهم كيف تضيء."</p>
+    <small>THE END IS ONLY ANOTHER BEGINNING</small>
+  </footer>
+</main>
+
+<!-- =======================================================
+     WORLD VIEW OVERLAY
+======================================================= -->
+<section id="worldView" aria-modal="true" role="dialog" aria-labelledby="worldTitle">
+  <button class="icon-btn world-close" type="button" onclick="closeWorld()" aria-label="إغلاق العالم">✕</button>
+  <div class="world-hero" id="worldHero">
+    <div class="world-hero-content">
+      <span class="eyebrow" id="worldEyebrow">WORLD 01</span>
+      <h2 id="worldTitle">بوابة الأحلام</h2>
+      <p id="worldSubtitle"></p>
+    </div>
+  </div>
+  <div class="world-body">
+    <div class="world-intro-card" id="worldStory"></div>
+    <div class="challenge-area" id="challengeArea"></div>
+  </div>
+</section>
+
+<!-- =======================================================
+     GENERAL MODAL
+======================================================= -->
+<div class="modal-backdrop" id="modalBackdrop" role="presentation">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="icon-btn modal-close" type="button" onclick="closeModal()" aria-label="إغلاق">✕</button>
+    <div class="secret-orb" id="modalIcon">♡</div>
+    <h2 id="modalTitle">رسالة</h2>
+    <div id="modalContent"></div>
+    <div class="challenge-actions" style="justify-content:center">
+      <button class="primary-btn" type="button" onclick="closeModal()">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- =======================================================
+     AUDIO ASSETS
+======================================================= -->
+<audio id="music" src="music.mp3" preload="auto" loop></audio>
+<audio id="voice" src="voice.m4a" preload="metadata"></audio>
+
+<script>
+"use strict";
+
+/* =========================================================
+   01 — ASSET PATHS & IMAGE FALLBACKS
+   الصور موجودة بجانب index.html في جذر المستودع.
+========================================================= */
+const ASSETS = {
+  cover: ["cover.JPEG", "cover.jpeg", "cover.jpg", "cover.JPG"],
+  forest: ["forest.JPEG", "forest.jpeg", "forest.jpg", "forest.JPG"],
+  library: ["library.JPEG", "library.jpeg", "library.jpg", "library.JPG"],
+  island: ["island.JPEG", "island.jpeg", "island.jpg", "island.JPG"],
+  stars: ["stars.JPEG", "stars.jpeg", "stars.jpg", "stars.JPG"],
+  castle: ["castle.JPEG", "castle.jpeg", "castle.jpg", "castle.JPG"],
+  memory1: ["memory1.jpg", "memory1.JPG", "memory1.jpeg", "memory1.JPEG"],
+  memory2: ["memory2.jpg", "memory2.JPG", "memory2.jpeg", "memory2.JPEG"],
+  memory3: ["memory3.jpg", "memory3.JPG", "memory3.jpeg", "memory3.JPEG"],
+  memory4: ["memory4.jpg", "memory4.JPG", "memory4.jpeg", "memory4.JPEG"]
+};
+
+const IMAGE_FALLBACKS = {
+  cover: "linear-gradient(135deg,#25102e,#56304f 50%,#17112f)",
+  forest: "linear-gradient(135deg,#142c2b,#28534b 50%,#101b2d)",
+  library: "linear-gradient(135deg,#2d1c38,#5a3d5e 50%,#151024)",
+  island: "linear-gradient(135deg,#172b45,#347078 50%,#15132d)",
+  stars: "linear-gradient(135deg,#10142e,#49366d 50%,#111020)",
+  castle: "linear-gradient(135deg,#2b1b42,#65466c 50%,#171024)",
+  memory1: "linear-gradient(135deg,#39223b,#85516e)",
+  memory2: "linear-gradient(135deg,#1e3043,#53627b)",
+  memory3: "linear-gradient(135deg,#3d2b34,#956e72)",
+  memory4: "linear-gradient(135deg,#292344,#79649b)"
+};
+
+function assetCandidates(key) {
+  return ASSETS[key] || [];
+}
+
+function setImageWithFallback(img, key) {
+  const candidates = assetCandidates(key);
+  let index = 0;
+  img.dataset.assetKey = key;
+  img.onerror = function () {
+    index += 1;
+    if (index < candidates.length) {
+      img.src = candidates[index];
+      return;
+    }
+    img.classList.add("broken");
+    img.removeAttribute("src");
+    const parent = img.parentElement;
+    if (parent) {
+      parent.style.background = IMAGE_FALLBACKS[key] || IMAGE_FALLBACKS.stars;
+    }
+  };
+  if (candidates.length) {
+    img.src = candidates[0];
+  } else {
+    img.classList.add("broken");
+  }
+}
+
+function imageBackground(key) {
+  const candidates = assetCandidates(key);
+  const first = candidates[0] || "";
+  return first
+    ? `linear-gradient(0deg,rgba(8,5,17,.68),rgba(8,5,17,.12)),url("${first}") center/cover`
+    : (IMAGE_FALLBACKS[key] || IMAGE_FALLBACKS.stars);
+}
+
+/* =========================================================
+   02 — WORLD DATA
+========================================================= */
+const WORLDS = [
+  {
+    id: 0,
+    title: "بوابة الأحلام",
+    english: "THE DREAM GATE",
+    icon: "✧",
+    image: "cover",
+    subtitle: "كل الحكايات العظيمة تبدأ بخطوة صغيرة.",
+    story: "اقتربي من البوابة، اختاري الطريق الذي يشبه قلبكِ، ودعي الحكاية تبدأ. لا توجد إجابة خاطئة حين يكون الاختيار نابعاً من القلب.",
+    challenge: "gate"
+  },
+  {
+    id: 1,
+    title: "غابة الأمنيات",
+    english: "THE WISHING FOREST",
+    icon: "❀",
+    image: "forest",
+    subtitle: "بين الأشجار تنام أمنيات تنتظر من يوقظها.",
+    story: "في هذه الغابة، لا تضيع الأمنيات. كل أمنية تكتبينها تتحول إلى ضوء صغير يرافقكِ في بقية الرحلة.",
+    challenge: "forest"
+  },
+  {
+    id: 2,
+    title: "مملكة البلورات",
+    english: "THE CRYSTAL KINGDOM",
+    icon: "◇",
+    image: "stars",
+    subtitle: "ثلاثة ألوان، وترتيب واحد يفتح السر.",
+    story: "تقول الأسطورة إن البلورة لا تستجيب للقوة، بل للانتباه والصبر. تذكّري ترتيب الألوان ثم أعيديه كما رأيتِه.",
+    challenge: "crystal"
+  },
+  {
+    id: 3,
+    title: "مكتبة الأسرار",
+    english: "THE SECRET LIBRARY",
+    icon: "⌘",
+    image: "library",
+    subtitle: "بعض الكلمات مفاتيح لأبواب لا يراها الآخرون.",
+    story: "على الرف الأخير كتاب لا يحمل عنواناً. لا يفتحه إلا من يعرف الاسم الذي تخبئه حروفه.",
+    challenge: "library"
+  },
+  {
+    id: 4,
+    title: "جزيرة الكنز",
+    english: "THE TREASURE ISLAND",
+    icon: "⚓",
+    image: "island",
+    subtitle: "ابحثي عن الصندوق الذي يختاركِ.",
+    story: "وصلتِ إلى جزيرة هادئة. أمامكِ ثلاثة صناديق، وفي واحد منها رسالة صغيرة ومفتاح من مفاتيح الرحلة.",
+    challenge: "island"
+  },
+  {
+    id: 5,
+    title: "مدينة الألعاب",
+    english: "THE PLAYFUL CITY",
+    icon: "♧",
+    image: "stars",
+    subtitle: "الضحكة أيضاً نوع من السحر.",
+    story: "هذه المدينة لا تطلب منكِ أن تكوني مثالية. فقط العبي، جرّبي، واسمحي للطفلة الجميلة داخلكِ أن تفرح.",
+    challenge: "games"
+  },
+  {
+    id: 6,
+    title: "مرصد النجوم",
+    english: "THE STAR OBSERVATORY",
+    icon: "☾",
+    image: "stars",
+    subtitle: "اجمعي خمس نجوم لتضيء السماء.",
+    story: "كل نجمة تلتقطينها تذكير بأن الأشياء الصغيرة قد تصنع سماء كاملة.",
+    challenge: "stars"
+  },
+  {
+    id: 7,
+    title: "قصر القمر",
+    english: "THE MOON PALACE",
+    icon: "♕",
+    image: "castle",
+    subtitle: "ثلاثة أبواب، وباب واحد يقود إلى السر.",
+    story: "القصر لا يفتح أبوابه للمتسرعين. تأملي الأرقام، وثقي بحدسكِ، ثم اختاري الباب.",
+    challenge: "palace"
+  },
+  {
+    id: 8,
+    title: "متحف الذكريات",
+    english: "THE MEMORY MUSEUM",
+    icon: "▧",
+    image: "memory1",
+    subtitle: "للذكريات الجميلة مكان لا يشيخ.",
+    story: "هنا معرض صغير من الصور التي أضفتِها إلى المشروع. اضغطي على الصور لتشاهديها بحجم أكبر، واتركي لكل واحدة حكايتها.",
+    challenge: "memories"
+  },
+  {
+    id: 9,
+    title: "حديقة القلوب",
+    english: "THE HEART GARDEN",
+    icon: "♡",
+    image: "forest",
+    subtitle: "ازرعي أمنية واتركيها تنمو.",
+    story: "في هذه الحديقة تنمو الكلمات الطيبة. اكتبي أمنية أو جملة تحبين الاحتفاظ بها، وستبقى في سجل الحديقة.",
+    challenge: "garden"
+  },
+  {
+    id: 10,
+    title: "مسرح المفاجآت",
+    english: "THE SURPRISE THEATRE",
+    icon: "❦",
+    image: "castle",
+    subtitle: "ستارة تُفتح على رسالة وصوت.",
+    story: "اقترب موعد الفصل الأخير. افتحي الستارة، واقرئي الرسالة، وإن رغبتِ استمعي إلى التسجيل الصوتي.",
+    challenge: "theatre"
+  },
+  {
+    id: 11,
+    title: "قلب الكون",
+    english: "THE HEART OF THE UNIVERSE",
+    icon: "✦",
+    image: "stars",
+    subtitle: "كل المفاتيح تقود إلى هذه اللحظة.",
+    story: "وصلتِ إلى قلب الكون. اجمعي المفاتيح السبعة الأساسية، ثم اكتشفي الرسالة التي انتظرتكِ منذ بداية الرحلة.",
+    challenge: "final"
+  }
+];
+
+/* =========================================================
+   03 — SECRET KEYWORDS
+========================================================= */
+const SECRET_WORDS = {
+  library: "INAS",
+  libraryArabic: "إيناس",
+  palace: "271",
+  hiddenRoom: "INAS7",
+  hiddenRoomArabic: "إيناس٧",
+  final: "LOVE",
+  finalArabic: "حب"
+};
+
+/* =========================================================
+   04 — SAVE DATA
+========================================================= */
+const STORAGE_KEY = "inas_enchanted_universe_v2";
+
+const DEFAULT_STATE = {
+  points: 0,
+  keys: [],
+  completed: [],
+  secrets: [],
+  wishes: [],
+  diary: [],
+  openedChests: [],
+  memoryMatched: false,
+  reflexBest: null,
+  soundEnabled: true,
+  started: false,
+  finalUnlocked: false,
+  dailyClaimed: ""
+};
+
+function freshState() {
+  return {
+    points: 0,
+    keys: [],
+    completed: [],
+    secrets: [],
+    wishes: [],
+    diary: [],
+    openedChests: [],
+    memoryMatched: false,
+    reflexBest: null,
+    soundEnabled: true,
+    started: false,
+    finalUnlocked: false,
+    dailyClaimed: ""
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return freshState();
+    const parsed = JSON.parse(raw);
+    const base = freshState();
+    return {
+      ...base,
+      ...parsed,
+      keys: Array.isArray(parsed.keys) ? parsed.keys : [],
+      completed: Array.isArray(parsed.completed) ? parsed.completed : [],
+      secrets: Array.isArray(parsed.secrets) ? parsed.secrets : [],
+      wishes: Array.isArray(parsed.wishes) ? parsed.wishes : [],
+      diary: Array.isArray(parsed.diary) ? parsed.diary : [],
+      openedChests: Array.isArray(parsed.openedChests) ? parsed.openedChests : []
+    };
+  } catch (error) {
+    console.warn("تعذر قراءة الحفظ السابق:", error);
+    return freshState();
+  }
+}
+
+let state = loadState();
+let currentWorld = null;
+let toastTimer = null;
+let musicStarted = false;
+let memorySelection = [];
+let memoryMatchedPairs = [];
+let reflexTimer = null;
+let reflexStart = 0;
+let reflexReady = false;
+let reflexFinished = false;
+let butterflyCount = 0;
+let starCount = 0;
+let crystalSequence = [];
+let crystalInput = [];
+let logoClicks = 0;
+let logoClickTimer = null;
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    console.warn("تعذر حفظ التقدم:", error);
+    showToast("تعذر حفظ التقدم على هذا المتصفح.");
+  }
+}
+
+/* =========================================================
+   05 — DOM HELPERS
+========================================================= */
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+function escapeHTML(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function openModal(title, content, icon = "♡") {
+  $("#modalTitle").textContent = title;
+  $("#modalContent").innerHTML = content;
+  $("#modalIcon").textContent = icon;
+  $("#modalBackdrop").classList.add("show");
+}
+
+function closeModal() {
+  $("#modalBackdrop").classList.remove("show");
+}
+
+function addPoints(amount, reason = "") {
+  const safeAmount = Math.max(0, Number(amount) || 0);
+  state.points += safeAmount;
+  saveState();
+  updateDashboard();
+  if (reason) showToast(`+${safeAmount} نقطة — ${reason}`);
+}
+
+function addSecret(id, message = "اكتشفتِ سراً جديداً!") {
+  if (state.secrets.includes(id)) return false;
+  state.secrets.push(id);
+  saveState();
+  updateDashboard();
+  showToast(message);
+  return true;
+}
+
+function addKey(worldId) {
+  if (!Number.isInteger(worldId) || worldId < 0 || worldId > 6) return false;
+  if (state.keys.includes(worldId)) return false;
+  state.keys.push(worldId);
+  saveState();
+  updateDashboard();
+  showToast("حصلتِ على مفتاح أساسي جديد 🗝");
+  return true;
+}
+
+function completeWorld(worldId, keyId = null) {
+  if (!state.completed.includes(worldId)) {
+    state.completed.push(worldId);
+    addPoints(30, "اكتمل العالم");
+  }
+  if (Number.isInteger(keyId)) addKey(keyId);
+  saveState();
+  updateDashboard();
+  renderWorldGrid();
+}
+
+function isWorldUnlocked(worldId) {
+  if (worldId === 0) return true;
+  if (worldId === 11) return state.keys.length >= 7;
+  return state.completed.includes(worldId - 1);
+}
+
+/* =========================================================
+   06 — DASHBOARD RENDERING
+========================================================= */
+function renderWorldGrid() {
+  const grid = $("#worldGrid");
+  grid.innerHTML = "";
+
+  WORLDS.forEach((world) => {
+    const unlocked = isWorldUnlocked(world.id);
+    const completed = state.completed.includes(world.id);
+    const card = document.createElement("article");
+    card.className = `world-card${unlocked ? "" : " locked"}${completed ? " completed" : ""}`;
+    card.style.setProperty("--world-image", `url("${assetCandidates(world.image)[0] || ""}")`);
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", unlocked ? "0" : "-1");
+    card.setAttribute("aria-label", `${world.title}${unlocked ? "" : "، مغلق"}`);
+
+    card.innerHTML = `
+      <span class="world-icon">${world.icon}</span>
+      <span class="pill world-status">${completed ? "✓ مكتمل" : unlocked ? "مفتوح" : "🔒 مغلق"}</span>
+      <div class="world-card-inner">
+        <div class="world-number">WORLD ${String(world.id + 1).padStart(2,"0")}</div>
+        <h3>${escapeHTML(world.title)}</h3>
+        <p>${escapeHTML(world.subtitle)}</p>
+      </div>
+    `;
+
+    const open = () => {
+      if (!unlocked) {
+        showToast(world.id === 11 ? "اجمعي المفاتيح السبعة لفتح قلب الكون." : "أكملي العالم السابق أولاً.");
+        return;
+      }
+      openWorld(world.id);
+    };
+
+    card.addEventListener("click", open);
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+    grid.appendChild(card);
+  });
+}
+
+function updateDashboard() {
+  $("#pointsValue").textContent = state.points;
+  $("#keysValue").textContent = state.keys.length;
+  $("#worldsDone").textContent = `${state.completed.length} / 12`;
+  $("#secretsDone").textContent = state.secrets.length;
+  $("#wishesDone").textContent = state.wishes.length;
+
+  const percent = Math.round((state.completed.length / 12) * 100);
+  $("#progressText").textContent = `${percent}%`;
+  $("#progressFill").style.width = `${percent}%`;
+
+  $("#musicToggle").textContent = state.soundEnabled ? "♫" : "♪";
+}
+
+/* =========================================================
+   07 — ENTER / NAVIGATION
+========================================================= */
+function enterUniverse() {
+  $("#intro").style.display = "none";
+  $("#universe").classList.add("active");
+  state.started = true;
+  saveState();
+  renderWorldGrid();
+  updateDashboard();
+  startMusicIfAllowed();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function scrollToWorlds() {
+  $("#worldsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function openWorld(worldId) {
+  const world = WORLDS[worldId];
+  if (!world) return;
+  if (!isWorldUnlocked(worldId)) {
+    showToast("هذا الباب ما زال مغلقاً.");
+    return;
+  }
+
+  currentWorld = worldId;
+  butterflyCount = 0;
+  starCount = 0;
+  crystalInput = [];
+
+  $("#worldTitle").textContent = world.title;
+  $("#worldEyebrow").textContent = `WORLD ${String(world.id + 1).padStart(2,"0")} • ${world.english}`;
+  $("#worldSubtitle").textContent = world.subtitle;
+  $("#worldStory").textContent = world.story;
+  $("#worldHero").style.setProperty("--hero-image", `url("${assetCandidates(world.image)[0] || ""}")`);
+  $("#challengeArea").innerHTML = buildChallenge(world.challenge);
+  $("#worldView").classList.add("open");
+  $("#worldView").scrollTop = 0;
+
+  if (world.challenge === "memories") prepareMemoryImages();
+  if (world.challenge === "games") prepareMemoryGame();
+  if (world.challenge === "crystal") prepareCrystalSequence();
+}
+
+function closeWorld() {
+  $("#worldView").classList.remove("open");
+  clearTimeout(reflexTimer);
+  currentWorld = null;
+  renderWorldGrid();
+  updateDashboard();
+}
+
+function buildChallenge(type) {
+  const builders = {
+    gate: gateChallenge,
+    forest: forestChallenge,
+    crystal: crystalChallenge,
+    library: libraryChallenge,
+    island: islandChallenge,
+    games: gamesChallenge,
+    stars: starsChallenge,
+    palace: palaceChallenge,
+    memories: memoriesChallenge,
+    garden: gardenChallenge,
+    theatre: theatreChallenge,
+    final: finalChallenge
+  };
+  return (builders[type] || (() => "<div class='challenge-card'>لا يوجد تحدٍ لهذا العالم.</div>"))();
+}
+
+/* =========================================================
+   08 — WORLD 01: DREAM GATE
+========================================================= */
+function gateChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE FIRST CHOICE</span>
+      <h3>أي طريق يشبه روحكِ اليوم؟</h3>
+      <p>اختاري بوابة واحدة. ليس هناك طريق أفضل من الآخر؛ المهم أن تختاري ما يلامس قلبكِ.</p>
+      <div class="choice-grid">
+        <button class="choice-btn" onclick="chooseGate('النجوم')">🌌 طريق النجوم</button>
+        <button class="choice-btn" onclick="chooseGate('الورود')">🌹 طريق الورود</button>
+        <button class="choice-btn" onclick="chooseGate('القمر')">🌙 طريق القمر</button>
+        <button class="choice-btn" onclick="chooseGate('الأحلام')">🦋 طريق الأحلام</button>
+      </div>
+      <div class="feedback" id="gateFeedback"></div>
+    </div>`;
+}
+
+function chooseGate(path) {
+  $("#gateFeedback").textContent = `اخترتِ طريق ${path}… والكون يرحّب بكِ.`;
+  addSecret("gate-choice", "اخترتِ أول طريق في رحلتكِ.");
+  completeWorld(0, 0);
+}
+
+/* =========================================================
+   09 — WORLD 02: WISHING FOREST
+========================================================= */
+function forestChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE WISHING FOREST</span>
+      <h3>التقطي الفراشات المضيئة</h3>
+      <p>اضغطي على الفراشات الخمس لتجمعي ضوء الغابة. يمكنكِ الضغط على كل فراشة مرة واحدة.</p>
+      <div class="choice-grid" id="butterflyGrid">
+        ${[1,2,3,4,5].map(n => `<button class="choice-btn" id="butterfly${n}" onclick="catchButterfly(${n})">🦋 فراشة ${n}</button>`).join("")}
+      </div>
+      <div class="feedback" id="forestFeedback">0 / 5</div>
+    </div>`;
+}
+
+function catchButterfly(number) {
+  const button = $(`#butterfly${number}`);
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  button.classList.add("selected");
+  button.textContent = "✨ تم التقاطها";
+  butterflyCount += 1;
+  $("#forestFeedback").textContent = `${butterflyCount} / 5 فراشات`;
+  if (butterflyCount === 5) {
+    addSecret("forest-butterflies", "أضاءت غابة الأمنيات بفضلكِ.");
+    completeWorld(1, 1);
+  }
+}
+
+/* =========================================================
+   10 — WORLD 03: CRYSTAL KINGDOM
+========================================================= */
+function prepareCrystalSequence() {
+  const colors = ["🌸", "💜", "💙", "✨"];
+  crystalSequence = [colors[0], colors[2], colors[1]];
+  crystalInput = [];
+  const sequenceBox = $("#crystalSequence");
+  if (sequenceBox) sequenceBox.textContent = crystalSequence.join("  ");
+}
+
+function crystalChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">CRYSTAL MEMORY</span>
+      <h3>احفظي تسلسل البلورات</h3>
+      <p>شاهدي التسلسل ثم أعيديه بالترتيب الصحيح.</p>
+      <div id="crystalSequence" class="pill" style="font-size:1.2rem;padding:12px 20px">🌸　💙　💜</div>
+      <div class="choice-grid" style="margin-top:16px">
+        <button class="choice-btn" onclick="pickCrystal('🌸')">🌸 الوردي</button>
+        <button class="choice-btn" onclick="pickCrystal('💜')">💜 البنفسجي</button>
+        <button class="choice-btn" onclick="pickCrystal('💙')">💙 الأزرق</button>
+      </div>
+      <div class="feedback" id="crystalFeedback">اختاري البلورات بالترتيب.</div>
+      <button class="secondary-btn" type="button" onclick="resetCrystal()">إعادة مشاهدة التسلسل</button>
+    </div>`;
+}
+
+function pickCrystal(color) {
+  if (crystalInput.length >= 3) return;
+  crystalInput.push(color);
+  $("#crystalFeedback").textContent = `اختياركِ: ${crystalInput.join("  ")}`;
+  if (crystalInput.length === 3) {
+    if (crystalInput.join("|") === crystalSequence.join("|")) {
+      $("#crystalFeedback").textContent = "رائع! البلورة استجابت لقلبكِ. ✨";
+      addSecret("crystal-sequence");
+      completeWorld(2, 2);
+    } else {
+      $("#crystalFeedback").textContent = "ليس هذا الترتيب. أعيدي المحاولة بهدوء.";
+      setTimeout(resetCrystal, 900);
+    }
+  }
+}
+
+function resetCrystal() {
+  crystalInput = [];
+  $("#crystalFeedback").textContent = "شاهدي التسلسل: 🌸 ثم 💙 ثم 💜";
+}
+
+/* =========================================================
+   11 — WORLD 04: SECRET LIBRARY
+========================================================= */
+function libraryChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE SECRET LIBRARY</span>
+      <h3>الكتاب الذي لا يفتح إلا باسمها</h3>
+      <p>أدخلي الكلمة السرية المكتوبة بحروف لاتينية كبيرة أو اكتبي الاسم بالعربية.</p>
+      <div class="inline-form">
+        <input class="text-field" id="libraryPassword" placeholder="الكلمة السرية..." autocomplete="off">
+        <button class="primary-btn" type="button" onclick="checkLibraryPassword()">فتح الكتاب</button>
+      </div>
+      <div class="feedback" id="libraryFeedback"></div>
+      <div class="pill">تلميح: اسم صاحبة هذا العالم</div>
+    </div>`;
+}
+
+function checkLibraryPassword() {
+  const value = ($("#libraryPassword").value || "").trim().toUpperCase();
+  if (value === SECRET_WORDS.library || value === SECRET_WORDS.libraryArabic.toUpperCase()) {
+    $("#libraryFeedback").textContent = "انفتح الكتاب… كان يعرفكِ منذ البداية.";
+    addSecret("library-book", "فتحتِ كتاب الأسرار.");
+    completeWorld(3, 3);
+  } else {
+    $("#libraryFeedback").textContent = "الكلمة غير صحيحة. تذكّري اسم صاحبة الحكاية.";
+  }
+}
+
+/* =========================================================
+   12 — WORLD 05: TREASURE ISLAND
+========================================================= */
+function islandChallenge() {
+  const already = state.openedChests.includes("island");
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">TREASURE ISLAND</span>
+      <h3>أي صندوق تخبئه الجزيرة لكِ؟</h3>
+      <p>اختاري صندوقاً واحداً. الصندوق الصحيح يحمل رسالة ومفتاح الجزيرة.</p>
+      <div class="choice-grid">
+        <button class="choice-btn" onclick="openChest(1)">🎁 الصندوق الأول</button>
+        <button class="choice-btn" onclick="openChest(2)">🧰 الصندوق الثاني</button>
+        <button class="choice-btn" onclick="openChest(3)">💎 الصندوق الثالث</button>
+      </div>
+      <div class="feedback" id="chestFeedback">${already ? "سبق أن اكتشفتِ كنز الجزيرة." : ""}</div>
+    </div>`;
+}
+
+function openChest(number) {
+  if (state.openedChests.includes("island")) {
+    $("#chestFeedback").textContent = "لقد فتحتِ كنز الجزيرة من قبل. احتفظي برسالته الجميلة.";
+    return;
+  }
+  const winningChest = 2;
+  if (number === winningChest) {
+    state.openedChests.push("island");
+    saveState();
+    $("#chestFeedback").textContent = "وجدتِ الكنز! داخله رسالة تقول: وجودكِ هو الهدية.";
+    addSecret("island-treasure");
+    completeWorld(4, 4);
+  } else {
+    $("#chestFeedback").textContent = "هذا الصندوق فارغ… جربي صندوقاً آخر.";
+  }
+}
+
+/* =========================================================
+   13 — WORLD 06: PLAYFUL CITY
+========================================================= */
+function gamesChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE PLAYFUL CITY</span>
+      <h3>اختاري لعبة المدينة</h3>
+      <p>لديكِ لعبتان صغيرتان. أكملي واحدة منهما لفتح هذا العالم.</p>
+      <div class="challenge-actions">
+        <button class="primary-btn" onclick="startMemoryGame()">لعبة الذاكرة 🧠</button>
+        <button class="secondary-btn" onclick="startReflex()">اختبار سرعة الانتباه ⚡</button>
+      </div>
+      <div id="gameArea" style="margin-top:18px"></div>
+    </div>`;
+}
+
+function prepareMemoryGame() {
+  const area = $("#gameArea");
+  if (area) area.innerHTML = `<p class="muted">اختاري لعبة الذاكرة أو اختبار سرعة الانتباه.</p>`;
+}
+
+function startMemoryGame() {
+  const area = $("#gameArea");
+  if (!area) return;
+  if (state.secrets.includes("memory-game")) {
+    area.innerHTML = `<p class="feedback">أكملتِ لعبة الذاكرة سابقاً. أحسنتِ!</p>`;
+    return;
+  }
+  const symbols = ["🌙","🌸","🦋","💎","🌙","🌸","🦋","💎"]
+    .map((symbol,index) => ({symbol,id:index}))
+    .sort(() => Math.random() - .5);
+  memorySelection = [];
+  memoryMatchedPairs = [];
+  area.innerHTML = `<p class="muted">اكشفي البطاقات المتطابقة. لديكِ أربعة أزواج.</p>
+    <div class="choice-grid" id="memoryBoard">
+      ${symbols.map((item,index) => `<button class="choice-btn memory-tile" data-index="${index}" data-symbol="${item.symbol}" onclick="flipMemory(this)">❔</button>`).join("")}
+    </div>
+    <div class="feedback" id="memoryFeedback">0 / 4 أزواج</div>`;
+}
+
+function flipMemory(button) {
+  if (!button || button.disabled || memorySelection.length >= 2) return;
+  button.textContent = button.dataset.symbol;
+  button.disabled = true;
+  memorySelection.push(button);
+  if (memorySelection.length === 2) {
+    const [first, second] = memorySelection;
+    if (first.dataset.symbol === second.dataset.symbol) {
+      memoryMatchedPairs.push(first.dataset.symbol);
+      first.classList.add("selected");
+      second.classList.add("selected");
+      $("#memoryFeedback").textContent = `${memoryMatchedPairs.length} / 4 أزواج`;
+      memorySelection = [];
+      if (memoryMatchedPairs.length === 4) {
+        addSecret("memory-game", "ذاكرتكِ قادتكِ إلى سر المدينة.");
+        completeWorld(5, 5);
+      }
+    } else {
+      setTimeout(() => {
+        first.textContent = "❔";
+        second.textContent = "❔";
+        first.disabled = false;
+        second.disabled = false;
+        memorySelection = [];
+      }, 750);
+    }
+  }
+}
+
+function startReflex() {
+  const area = $("#gameArea");
+  if (!area) return;
+  clearTimeout(reflexTimer);
+  reflexReady = false;
+  reflexFinished = false;
+  area.innerHTML = `
+    <p class="muted">انتظري حتى تتغير العبارة إلى «اضغطي الآن»، ثم اضغطي بأسرع ما يمكنكِ.</p>
+    <button class="primary-btn" id="reflexButton" type="button" disabled>استعدّي…</button>
+    <div class="feedback" id="reflexFeedback"></div>`;
+  const delay = 1500 + Math.random() * 2800;
+  reflexTimer = setTimeout(() => {
+    const button = $("#reflexButton");
+    if (!button || currentWorld !== 5) return;
+    reflexReady = true;
+    reflexStart = performance.now();
+    button.disabled = false;
+    button.textContent = "اضغطي الآن!";
+    button.onclick = finishReflex;
+  }, delay);
+}
+
+function finishReflex() {
+  if (!reflexReady || reflexFinished) return;
+  reflexFinished = true;
+  reflexReady = false;
+  const elapsed = Math.round(performance.now() - reflexStart);
+  $("#reflexButton").disabled = true;
+  $("#reflexButton").textContent = `${elapsed} ms`;
+  $("#reflexFeedback").textContent = elapsed < 550 ? "سرعة مذهلة! ⚡" : "أحسنتِ! الانتباه يحتاج هدوءاً أيضاً.";
+  if (state.reflexBest === null || elapsed < state.reflexBest) {
+    state.reflexBest = elapsed;
+    saveState();
+  }
+  addSecret("reflex-game", "اجتزتِ اختبار سرعة الانتباه.");
+  completeWorld(5, 5);
+}
+
+/* =========================================================
+   14 — WORLD 07: STAR OBSERVATORY
+========================================================= */
+function starsChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">STAR OBSERVATORY</span>
+      <h3>اجمعي خمس نجوم من السماء</h3>
+      <p>كل ضغطة تلتقط نجمة جديدة. لا يمكن جمع أكثر من خمس نجوم في هذه الجولة.</p>
+      <div style="text-align:center;padding:18px">
+        <div style="font-size:3rem;letter-spacing:12px" id="starDisplay">☆☆☆☆☆</div>
+        <div class="feedback" id="starFeedback">0 / 5</div>
+        <button class="primary-btn" type="button" onclick="catchStar()">التقطي نجمة ✦</button>
+      </div>
+    </div>`;
+}
+
+function catchStar() {
+  if (starCount >= 5) return;
+  starCount += 1;
+  $("#starDisplay").textContent = "★".repeat(starCount) + "☆".repeat(5 - starCount);
+  $("#starFeedback").textContent = `${starCount} / 5 نجوم`;
+  if (starCount === 5) {
+    addSecret("five-stars", "أصبحت السماء أكثر إشراقاً.");
+    completeWorld(6, 6);
+  }
+}
+
+/* =========================================================
+   15 — WORLD 08: MOON PALACE
+========================================================= */
+function palaceChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE MOON PALACE</span>
+      <h3>رمز القصر السري</h3>
+      <p>تقول النقوش القديمة إن الرمز مكوّن من ثلاثة أرقام: مئتان وواحد وسبعون.</p>
+      <div class="inline-form">
+        <input class="text-field" id="palacePassword" inputmode="numeric" maxlength="3" placeholder="•••">
+        <button class="primary-btn" type="button" onclick="checkPalacePassword()">افتحي القصر</button>
+      </div>
+      <div class="feedback" id="palaceFeedback"></div>
+      <div class="divider"></div>
+      <h3>أبواب القصر</h3>
+      <div class="choice-grid">
+        <button class="choice-btn" onclick="choosePalaceDoor(1)">🚪 الباب الأول</button>
+        <button class="choice-btn" onclick="choosePalaceDoor(2)">🚪 الباب الثاني</button>
+        <button class="choice-btn" onclick="choosePalaceDoor(3)">🚪 الباب الثالث</button>
+      </div>
+    </div>`;
+}
+
+function checkPalacePassword() {
+  const value = ($("#palacePassword").value || "").trim();
+  if (value === SECRET_WORDS.palace) {
+    $("#palaceFeedback").textContent = "صحيح! أضاء القمر فوق القصر.";
+    addSecret("palace-code");
+    completeWorld(7);
+  } else {
+    $("#palaceFeedback").textContent = "الرمز غير صحيح. تذكّري الأرقام الثلاثة.";
+  }
+}
+
+function choosePalaceDoor(number) {
+  if (number === 2) {
+    $("#palaceFeedback").textContent = "اخترتِ الباب الهادئ… خلفه ممر من ضوء القمر.";
+    addSecret("palace-door");
+    addPoints(5, "اكتشاف باب القمر");
+  } else {
+    $("#palaceFeedback").textContent = "هذا الباب يقود إلى شرفة جميلة، لكن السر في باب آخر.";
+  }
+}
+
+/* =========================================================
+   16 — WORLD 09: MEMORY MUSEUM
+========================================================= */
+function memoriesChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE MEMORY MUSEUM</span>
+      <h3>معرض الذكريات</h3>
+      <p>هذه الصور تُحمّل مباشرة من ملفات المشروع. اضغطي على أي صورة لعرضها بحجم أكبر.</p>
+      <div class="memory-grid" id="memoryGallery">
+        ${[1,2,3,4].map((n) => `
+          <figure class="memory-card">
+            <div class="memory-placeholder">♡</div>
+            <img data-memory="${n}" alt="ذكرى ${n}" loading="lazy">
+            <figcaption>ذكرى رقم ${n} ✧</figcaption>
+          </figure>
+        `).join("")}
+      </div>
+      <div class="feedback" id="memoryGalleryFeedback"></div>
+      <button class="primary-btn" type="button" onclick="completeMemories()">احتفظي بهذه الذكريات</button>
+    </div>`;
+}
+
+function prepareMemoryImages() {
+  const gallery = $("#memoryGallery");
+  if (!gallery) return;
+  $$("img[data-memory]", gallery).forEach((img) => {
+    const n = Number(img.dataset.memory);
+    setImageWithFallback(img, `memory${n}`);
+    img.addEventListener("click", () => {
+      if (img.classList.contains("broken")) {
+        showToast(`لم يتم العثور على memory${n}.jpg في ملفات الموقع.`);
+        return;
+      }
+      openModal(`ذكرى رقم ${n}`, `<img src="${img.src}" alt="ذكرى ${n}" style="width:100%;max-height:55vh;object-fit:contain;border-radius:16px">`, "♡");
+    });
+  });
+}
+
+function completeMemories() {
+  addSecret("memory-museum", "حفظتِ لحظاتكِ الجميلة في متحف الذكريات.");
+  completeWorld(8);
+  $("#memoryGalleryFeedback").textContent = "أصبحت هذه الذكريات جزءاً من حكايتكِ.";
+}
+
+/* =========================================================
+   17 — WORLD 10: HEART GARDEN
+========================================================= */
+function gardenChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE HEART GARDEN</span>
+      <h3>ازرعي أمنية في الحديقة</h3>
+      <p>اكتبي أمنية صادقة أو كلمة تريدين تذكّرها. ستُحفظ في هذا المتصفح.</p>
+      <div class="inline-form">
+        <input class="text-field" id="wishInput" maxlength="120" placeholder="أمنيتي هي...">
+        <button class="primary-btn" type="button" onclick="plantWish()">ازرعيها 🌱</button>
+      </div>
+      <div id="wishList" style="margin-top:16px"></div>
+      <div class="feedback" id="wishFeedback"></div>
+    </div>`;
+}
+
+function renderWishes() {
+  const list = $("#wishList");
+  if (!list) return;
+  if (!state.wishes.length) {
+    list.innerHTML = `<p class="muted">لم تُزرع أي أمنية بعد.</p>`;
+    return;
+  }
+  list.innerHTML = state.wishes.map((wish) =>
+    `<div class="pill" style="display:flex;margin:7px 0;white-space:normal">🌱 ${escapeHTML(wish)}</div>`
+  ).join("");
+}
+
+function plantWish() {
+  const input = $("#wishInput");
+  const wish = (input.value || "").trim();
+  if (!wish) {
+    $("#wishFeedback").textContent = "اكتبي أمنية أولاً.";
+    return;
+  }
+  if (wish.length > 120) return;
+  state.wishes.push(wish);
+  saveState();
+  addPoints(10, "نبتت أمنية جديدة");
+  addSecret("heart-garden");
+  input.value = "";
+  renderWishes();
+  $("#wishFeedback").textContent = "كبرت أمنيتكِ قليلاً… لا تنسي أن تؤمني بها.";
+  if (state.wishes.length >= 1) completeWorld(9);
+}
+
+/* =========================================================
+   18 — WORLD 11: SURPRISE THEATRE
+========================================================= */
+function theatreChallenge() {
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE SURPRISE THEATRE</span>
+      <h3>ارفعي الستارة</h3>
+      <p>هناك رسالة خاصة تنتظركِ خلف الستار. ويمكنكِ تشغيل التسجيل الصوتي إن كان الملف موجوداً.</p>
+      <div style="padding:25px;text-align:center;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(110,45,93,.3),rgba(34,23,57,.6))">
+        <div style="font-size:3rem">🎭</div>
+        <button class="primary-btn" type="button" onclick="openCurtain()">افتحي الستارة</button>
+      </div>
+      <div class="challenge-actions">
+        <button class="secondary-btn" type="button" onclick="playVoice()">▶ استمعي إلى التسجيل الصوتي</button>
+        <button class="quiet-btn" type="button" onclick="stopVoice()">إيقاف الصوت</button>
+      </div>
+      <div class="feedback" id="theatreFeedback"></div>
+    </div>`;
+}
+
+function openCurtain() {
+  openModal("رسالة من القلب", `
+    <p class="serif" style="font-size:1.45rem;color:#ffe2ee">
+      إيناس…<br>
+      لو كان للّطف شكل، لكان ابتسامتكِ.<br>
+      ولو كان للطمأنينة صوت، لكان حديثكِ.<br>
+      أتمنى أن تظل أيامكِ مليئة بأسباب صغيرة للفرح،
+      وأن تجدي دائماً من يقدّر قلبكِ كما يستحق.
+      <br><br>
+      هذه الحكاية تنتهي هنا، لكن الأمنيات الجميلة لا تنتهي.
+    </p>
+  `, "💌");
+  addSecret("theatre-curtain");
+  completeWorld(10);
+}
+
+function playVoice() {
+  const voice = $("#voice");
+  voice.play().then(() => {
+    $("#theatreFeedback").textContent = "يعمل التسجيل الصوتي الآن ♡";
+  }).catch(() => {
+    $("#theatreFeedback").textContent = "لم يتم العثور على voice.m4a أو تعذّر تشغيله. تأكدي من رفع الملف بجانب index.html.";
+  });
+}
+
+function stopVoice() {
+  const voice = $("#voice");
+  voice.pause();
+  voice.currentTime = 0;
+  $("#theatreFeedback").textContent = "تم إيقاف التسجيل.";
+}
+
+/* =========================================================
+   19 — WORLD 12: HEART OF THE UNIVERSE
+========================================================= */
+function finalChallenge() {
+  const ready = state.keys.length >= 7;
+  return `
+    <div class="challenge-card">
+      <span class="eyebrow">THE HEART OF THE UNIVERSE</span>
+      <h3>وصلتِ إلى قلب الحكاية</h3>
+      <p>المفاتيح الأساسية السبعة هي: بوابة الأحلام، غابة الأمنيات، البلورات، المكتبة، الجزيرة، مدينة الألعاب، ومرصد النجوم.</p>
+      <div class="pill">المفاتيح التي جمعتِها: ${state.keys.length} / 7</div>
+      <div class="feedback">${ready ? "كل المفاتيح معكِ. افتحي الرسالة الأخيرة." : "ما زال ينقصكِ بعض المفاتيح. عودي إلى العوالم المفتوحة وأكملي تحدياتها."}</div>
+      ${ready
+        ? `<button class="primary-btn" type="button" onclick="revealFinalMessage()">اكشفي الرسالة الأخيرة ✨</button>`
+        : `<button class="secondary-btn" type="button" onclick="closeWorld();scrollToWorlds()">العودة إلى الخريطة</button>`}
+    </div>`;
+}
+
+function revealFinalMessage() {
+  state.finalUnlocked = true;
+  saveState();
+  addSecret("final-heart", "وصلتِ إلى قلب الكون.");
+  completeWorld(11);
+  openModal("إلى إيناس…", `
+    <p class="serif" style="font-size:1.55rem;color:#ffe2ee;line-height:2.1">
+      في هذا الكون الواسع، هناك أشياء كثيرة تستحق التأمل:
+      سماء لا تنتهي، ونجوم بعيدة، وأحلام تنتظر وقتها…
+      لكن أجمل ما في الحكاية هو أن بعض الأشخاص يجعلون التفاصيل العادية أكثر جمالاً.
+      <br><br>
+      أتمنى لكِ قلباً مطمئناً، وضحكة لا تغيب، وأياماً تشبه أمنياتكِ الجميلة.
+      لا تنسي أبداً أنكِ تستحقين اللطف والفرح وكل الأشياء النقية.
+      <br><br>
+      شكراً لأنكِ كنتِ بطلة هذه الرحلة. ♡
+    </p>
+  `, "💗");
+}
+
+/* =========================================================
+   20 — DIARY, SETTINGS & HIDDEN ROOM
+========================================================= */
+function openDiary() {
+  const diary = state.diary.length
+    ? state.diary.map(item => `<p>✧ ${escapeHTML(item)}</p>`).join("")
+    : "<p>دفتركِ ما زال ينتظر أول سطر تكتبينه.</p>";
+  openModal("مذكرات إيناس", `
+    ${diary}
+    <textarea class="text-field" id="diaryInput" rows="3" maxlength="300" placeholder="اكتبي سطراً صغيراً من يومكِ..."></textarea>
+    <button class="primary-btn" style="margin-top:12px" onclick="saveDiaryEntry()">احفظي السطر</button>
+  `, "✎");
+}
+
+function saveDiaryEntry() {
+  const input = $("#diaryInput");
+  const value = (input.value || "").trim();
+  if (!value) {
+    showToast("اكتبي شيئاً أولاً.");
+    return;
+  }
+  state.diary.push(value);
+  saveState();
+  openDiary();
+  showToast("حُفظ سطركِ في المذكرات.");
+}
+
+function openSettings() {
+  openModal("إعدادات العالم", `
+    <p>يمكنكِ التحكم في الموسيقى أو إعادة الرحلة من البداية.</p>
+    <div class="challenge-actions" style="justify-content:center">
+      <button class="secondary-btn" onclick="toggleMusic()">♫ تشغيل / إيقاف الموسيقى</button>
+      <button class="secondary-btn" onclick="openHiddenRoom()">غرفة الأسرار 🔐</button>
+      <button class="quiet-btn" onclick="confirmReset()">إعادة ضبط التقدم</button>
+    </div>
+  `, "⚙");
+}
+
+function openHiddenRoom() {
+  openModal("الغرفة المخفية", `
+    <p>هذه الغرفة لا تفتح إلا بالكلمة الخاصة.</p>
+    <input class="text-field" id="hiddenPassword" placeholder="الكلمة السرية..." autocomplete="off">
+    <button class="primary-btn" style="margin-top:12px" onclick="checkHiddenRoom()">فتح الغرفة</button>
+    <div class="feedback" id="hiddenFeedback"></div>
+  `, "🔐");
+}
+
+function checkHiddenRoom() {
+  const value = ($("#hiddenPassword").value || "").trim().toUpperCase();
+  if (value === SECRET_WORDS.hiddenRoom || value === SECRET_WORDS.hiddenRoomArabic.toUpperCase()) {
+    addSecret("hidden-room", "وجدتِ الغرفة المخفية.");
+    openModal("أهلاً بكِ في السر السابع", `
+      <p class="serif" style="font-size:1.4rem;color:#ffe2ee">
+        ليست كل الأسرار مخبأة خلف الأبواب؛ بعضها يظهر حين نمنح أنفسنا وقتاً لنرى جمال الأشياء الصغيرة.
+      </p>
+      <p>لقد وجدتِ الغرفة المخفية. احتفظي بهذا السر لنفسكِ. ♡</p>
+    `, "✧");
+  } else {
+    $("#hiddenFeedback").textContent = "الكلمة غير صحيحة.";
+  }
+}
+
+function confirmReset() {
+  openModal("إعادة ضبط الرحلة؟", `
+    <p>سيتم حذف تقدم العوالم والمفاتيح والأمنيات والمذكرات المحفوظة على هذا المتصفح.</p>
+    <button class="primary-btn" onclick="resetGame()">نعم، ابدئي من جديد</button>
+  `, "⚠");
+}
+
+function resetGame() {
+  state = freshState();
+  saveState();
+  closeModal();
+  closeWorld();
+  renderWorldGrid();
+  updateDashboard();
+  showToast("بدأت رحلة جديدة. أهلاً بكِ من جديد.");
+}
+
+/* =========================================================
+   21 — MUSIC CONTROL
+========================================================= */
+function startMusicIfAllowed() {
+  if (!state.soundEnabled || musicStarted) return;
+  const music = $("#music");
+  music.volume = 0.45;
+  music.play().then(() => {
+    musicStarted = true;
+    $("#musicToggle").textContent = "♫";
+  }).catch(() => {
+    // المتصفح قد يمنع التشغيل التلقائي؛ يمكن للمستخدمة تشغيله يدوياً.
+    $("#musicToggle").textContent = "♪";
+  });
+}
+
+function toggleMusic() {
+  const music = $("#music");
+  if (music.paused) {
+    state.soundEnabled = true;
+    music.volume = 0.45;
+    music.play().then(() => {
+      musicStarted = true;
+      saveState();
+      updateDashboard();
+      showToast("بدأت الموسيقى ♫");
+    }).catch(() => {
+      showToast("تأكدي من وجود music.mp3 بجانب index.html.");
+    });
+  } else {
+    music.pause();
+    state.soundEnabled = false;
+    musicStarted = false;
+    saveState();
+    updateDashboard();
+    showToast("تم إيقاف الموسيقى.");
+  }
+}
+
+function startIntroMusic() {
+  state.soundEnabled = true;
+  toggleMusic();
+}
+
+/* =========================================================
+   22 — DAILY GIFT (POINTS ONLY, NO EXTRA KEYS)
+========================================================= */
+function claimDailyGift() {
+  const today = new Date().toISOString().slice(0,10);
+  if (state.dailyClaimed === today) {
+    showToast("لقد حصلتِ على هدية اليوم بالفعل.");
+    return;
+  }
+  state.dailyClaimed = today;
+  addPoints(5, "هدية اليوم");
+  saveState();
+}
+
+/* =========================================================
+   23 — KEYBOARD ACCESSIBILITY & EVENT BINDINGS
+========================================================= */
+$("#enterButton").addEventListener("click", enterUniverse);
+$("#introSoundButton").addEventListener("click", () => {
+  const music = $("#music");
+  music.volume = 0.45;
+  music.play().then(() => {
+    state.soundEnabled = true;
+    musicStarted = true;
+    saveState();
+    updateDashboard();
+    $("#introSoundButton").textContent = "♫ الموسيقى تعمل";
+  }).catch(() => {
+    showToast("ارفعي ملف music.mp3 بجانب index.html ثم حاولي مجدداً.");
+  });
+});
+$("#musicToggle").addEventListener("click", toggleMusic);
+$("#settingsButton").addEventListener("click", openSettings);
+$("#modalBackdrop").addEventListener("click", (event) => {
+  if (event.target === $("#modalBackdrop")) closeModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeModal();
+    closeWorld();
+  }
+});
+
+/* =========================================================
+   24 — LOGO SECRET: SEVEN CLICKS
+========================================================= */
+$(".brand-mark").addEventListener("click", () => {
+  logoClicks += 1;
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => { logoClicks = 0; }, 1800);
+  if (logoClicks >= 7) {
+    logoClicks = 0;
+    addSecret("logo-secret", "اكتشفتِ سر الشعار.");
+    openModal("سر الشعار", `
+      <p class="serif" style="font-size:1.5rem;color:#ffe2ee">
+        حتى الأشياء الصغيرة تحمل أسراراً، إذا نظرنا إليها بقلب فضولي.
+      </p>
+      <p>لقد ضغطتِ على الشعار سبع مرات. أحسنتِ يا مكتشفة الأسرار!</p>
+    `, "✧");
+  }
+});
+
+/* =========================================================
+   25 — STARFIELD CANVAS
+========================================================= */
+(function createStarfield() {
+  const canvas = $("#starfield");
+  const context = canvas.getContext("2d");
+  let stars = [];
+  let width = 0;
+  let height = 0;
+  let animationFrame = 0;
+
+  function resize() {
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * ratio);
+    canvas.height = Math.floor(height * ratio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    context.setTransform(ratio,0,0,ratio,0,0);
+    const count = Math.min(150, Math.floor((width * height) / 8500));
+    stars = Array.from({length:count}, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.5 + .25,
+      alpha: Math.random() * .65 + .15,
+      speed: Math.random() * .008 + .002,
+      phase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function draw(time) {
+    context.clearRect(0,0,width,height);
+    stars.forEach(star => {
+      const pulse = (Math.sin(time * star.speed + star.phase) + 1) / 2;
+      context.beginPath();
+      context.arc(star.x,star.y,star.radius + pulse * .45,0,Math.PI * 2);
+      context.fillStyle = `rgba(255,229,243,${star.alpha * (.55 + pulse * .45)})`;
+      context.fill();
+    });
+    animationFrame = requestAnimationFrame(draw);
+  }
+
+  window.addEventListener("resize", resize, {passive:true});
+  resize();
+  animationFrame = requestAnimationFrame(draw);
+  window.addEventListener("pagehide", () => cancelAnimationFrame(animationFrame), {once:true});
+})();
+
+/* =========================================================
+   26 — INITIALIZATION
+========================================================= */
+function initialize() {
+  renderWorldGrid();
+  updateDashboard();
+
+  // لا نعرض الموقع مباشرة إذا كانت هذه أول زيارة؛ تبدأ الرحلة من الغلاف.
+  if (state.started) {
+    $("#intro").style.display = "none";
+    $("#universe").classList.add("active");
+  }
+
+  // فحص وجود الملفات الصوتية دون إزعاج المستخدم.
+  $("#music").addEventListener("error", () => {
+    console.warn("music.mp3 غير موجود أو لا يمكن تحميله.");
+  });
+  $("#voice").addEventListener("error", () => {
+    console.warn("voice.m4a غير موجود أو لا يمكن تحميله.");
+  });
+}
+
+initialize();
+
+/* =========================================================
+   27 — GLOBAL FUNCTION EXPORTS FOR INLINE BUTTONS
+========================================================= */
+window.enterUniverse = enterUniverse;
+window.scrollToWorlds = scrollToWorlds;
+window.openWorld = openWorld;
+window.closeWorld = closeWorld;
+window.chooseGate = chooseGate;
+window.catchButterfly = catchButterfly;
+window.pickCrystal = pickCrystal;
+window.resetCrystal = resetCrystal;
+window.checkLibraryPassword = checkLibraryPassword;
+window.openChest = openChest;
+window.startMemoryGame = startMemoryGame;
+window.flipMemory = flipMemory;
+window.startReflex = startReflex;
+window.finishReflex = finishReflex;
+window.catchStar = catchStar;
+window.checkPalacePassword = checkPalacePassword;
+window.choosePalaceDoor = choosePalaceDoor;
+window.completeMemories = completeMemories;
+window.plantWish = plantWish;
+window.openCurtain = openCurtain;
+window.playVoice = playVoice;
+window.stopVoice = stopVoice;
+window.revealFinalMessage = revealFinalMessage;
+window.openDiary = openDiary;
+window.saveDiaryEntry = saveDiaryEntry;
+window.openSettings = openSettings;
+window.toggleMusic = toggleMusic;
+window.openHiddenRoom = openHiddenRoom;
+window.checkHiddenRoom = checkHiddenRoom;
+window.confirmReset = confirmReset;
+window.resetGame = resetGame;
+window.claimDailyGift = claimDailyGift;
+window.closeModal = closeModal;
+</script>
+
+<!-- MAINTENANCE NOTE 01: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 02: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 03: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 04: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 05: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 06: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 07: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 08: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 09: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 10: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 11: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 12: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 13: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 14: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 15: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 16: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 17: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 18: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 19: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 20: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 21: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 22: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 23: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 24: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 25: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 26: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 27: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 28: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 29: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 30: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 31: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 32: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 33: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 34: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 35: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 36: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 37: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 38: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 39: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 40: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 41: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 42: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 43: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 44: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 45: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 46: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 47: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 48: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 49: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 50: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 51: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 52: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 53: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 54: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 55: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 56: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 57: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 58: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 59: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+
+<!-- MAINTENANCE NOTE 60: Keep the image files in the repository root beside index.html. If a photo does not load, check the exact capitalization and extension. -->
+
+</body>
+</html>
